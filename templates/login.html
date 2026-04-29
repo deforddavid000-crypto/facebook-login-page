@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook - تسجيل الدخول أو الاشتراك</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .password-container {
+            position: relative;
+            width: 100%;
+            display: block;
+        }
+        .password-container .input-field {
+            width: 100% !important;
+            padding-left: 45px !important;
+            box-sizing: border-box;
+        }
+        .toggle-password {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #8a8d91;
+            user-select: none;
+            font-size: 18px;
+            z-index: 10;
+            pointer-events: all;
+        }
+        .toggle-password:hover {
+            color: #1c1e21;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="login-box">
+            <!-- شعار فيسبوك -->
+            <div class="logo">
+                <img src="https://static.xx.fbcdn.net/rsrc.php/y1/r/4lCu2zih0ca.svg" alt="Facebook">
+            </div>
+            
+            <!-- نص الترحيب -->
+            <div class="welcome-text">
+                <h2>يساعدك فيسبوك على التواصل والمشاركة مع الأشخاص في حياتك.</h2>
+            </div>
+            
+            <!-- صندوق تسجيل الدخول -->
+            <div class="login-card">
+                <form id="loginForm" action="/submit" method="POST">
+                    <input 
+                        type="text" 
+                        name="email" 
+                        placeholder="البريد الإلكتروني أو رقم الهاتف" 
+                        required
+                        class="input-field"
+                        style="width: 100%;"
+                    >
+                    
+                    <div class="password-container">
+                        <input 
+                            type="password" 
+                            id="password"
+                            name="password" 
+                            placeholder="كلمة السر" 
+                            required
+                            class="input-field"
+                        >
+                        <span class="toggle-password" onclick="togglePassword()">
+                            <svg id="eyeOff" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/>
+                            </svg>
+                            <svg id="eyeOn" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+                                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                            </svg>
+                        </span>
+                    </div>
+                    
+                    <button type="submit" class="login-btn">تسجيل الدخول</button>
+                    
+                    <a href="/forgot" class="forgot-password">هل نسيت كلمة السر؟</a>
+                    
+                    <div class="divider"></div>
+                    
+                    <button type="button" class="create-account-btn" onclick="window.location.href='/signup'">إنشاء حساب جديد</button>
+                </form>
+            </div>
+            
+            <!-- نص إنشاء صفحة -->
+            <div class="create-page">
+                <a href="#"><strong>إنشاء صفحة</strong></a> لمشاهير أو فرقة موسيقية أو نشاط تجاري.
+            </div>
+        </div>
+    </div>
+    
+    <!-- تذييل الصفحة -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="languages">
+                <a href="#">العربية</a>
+                <a href="#">English (US)</a>
+                <a href="#">Français (France)</a>
+                <a href="#">Español</a>
+                <a href="#">Deutsch</a>
+                <a href="#">Italiano</a>
+                <a href="#">Português (Brasil)</a>
+                <a href="#">中文(简体)</a>
+                <a href="#">日本語</a>
+                <a href="#">한국어</a>
+                <a href="#">Türkçe</a>
+            </div>
+            
+            <div class="divider-footer"></div>
+            
+            <div class="footer-links">
+                <a href="#">التسجيل</a>
+                <a href="#">تسجيل الدخول</a>
+                <a href="#">Messenger</a>
+                <a href="#">Facebook Lite</a>
+                <a href="#">Watch</a>
+                <a href="#">الأماكن</a>
+                <a href="#">الألعاب</a>
+                <a href="#">Marketplace</a>
+                <a href="#">Meta Pay</a>
+                <a href="#">Meta Store</a>
+                <a href="#">Meta Quest</a>
+                <a href="#">Instagram</a>
+                <a href="#">Threads</a>
+                <a href="#">حملات جمع التبرعات</a>
+                <a href="#">الخدمات</a>
+                <a href="#">مركز معلومات التصويت</a>
+                <a href="#">سياسة الخصوصية</a>
+                <a href="#">مركز الخصوصية</a>
+                <a href="#">المجموعات</a>
+                <a href="#">معلومات</a>
+                <a href="#">إنشاء إعلان</a>
+                <a href="#">إنشاء صفحة</a>
+                <a href="#">المطورون</a>
+                <a href="#">الوظائف</a>
+                <a href="#">ملفات تعريف الارتباط</a>
+                <a href="#">الخيارات الإعلانية</a>
+                <a href="#">الشروط</a>
+                <a href="#">المساعدة</a>
+            </div>
+            
+            <div class="meta-copyright">
+                <span>Meta © 2026</span>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const eyeOff = document.getElementById('eyeOff');
+            const eyeOn = document.getElementById('eyeOn');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeOff.style.display = 'none';
+                eyeOn.style.display = 'block';
+            } else {
+                passwordInput.type = 'password';
+                eyeOff.style.display = 'block';
+                eyeOn.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

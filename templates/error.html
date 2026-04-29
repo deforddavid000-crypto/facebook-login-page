@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطأ - فيسبوك</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+        }
+        .fb-error-box {
+            background-color: #ffebe8;
+            border: 1px solid #dd3c10;
+            border-radius: 4px;
+            padding: 16px;
+            margin: 20px auto;
+            max-width: 500px;
+            text-align: right;
+        }
+        .fb-error-box h2 {
+            color: #dd3c10;
+            font-size: 16px;
+            margin: 0 0 8px 0;
+        }
+        .fb-error-box p {
+            color: #1c1e21;
+            font-size: 14px;
+            margin: 0;
+            line-height: 1.5;
+        }
+        .google-error-page {
+            background-color: #fff;
+            margin: 30px auto;
+            max-width: 900px;
+            padding: 40px 20px;
+            text-align: left;
+            direction: ltr;
+        }
+        .google-logo {
+            margin-bottom: 30px;
+        }
+        .google-logo-text {
+            font-family: 'Product Sans', Arial, sans-serif;
+            font-size: 88px;
+            font-weight: normal;
+            margin: 0;
+            letter-spacing: -5px;
+        }
+        .google-logo-text .g { color: #4285f4; }
+        .google-logo-text .o1 { color: #ea4335; }
+        .google-logo-text .o2 { color: #fbbc04; }
+        .google-logo-text .g2 { color: #4285f4; }
+        .google-logo-text .l { color: #34a853; }
+        .google-logo-text .e { color: #ea4335; }
+        .error-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 60px;
+        }
+        .error-text {
+            flex: 1;
+        }
+        .error-code {
+            font-size: 28px;
+            color: #202124;
+            margin: 0 0 10px 0;
+            font-weight: normal;
+        }
+        .error-message {
+            font-size: 15px;
+            color: #202124;
+            margin: 0 0 20px 0;
+            line-height: 1.6;
+        }
+        .error-detail {
+            font-size: 13px;
+            color: #5f6368;
+            margin: 0;
+        }
+        .robot-image {
+            flex-shrink: 0;
+        }
+        .robot-image img {
+            width: 250px;
+            height: auto;
+        }
+        @media (max-width: 768px) {
+            .error-container {
+                flex-direction: column;
+            }
+            .robot-image {
+                order: -1;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="fb-error-box">
+        <h2>⚠️ حدث خطأ</h2>
+        <p>حدث خطأ أثناء عملية تسجيل الدخول. يرجى التأكد من الاتصال بالإنترنت وإعادة المحاولة لاحقاً.</p>
+    </div>
+    <div class="google-error-page">
+        <div class="google-logo">
+            <h1 class="google-logo-text">
+                <span class="g">G</span><span class="o1">o</span><span class="o2">o</span><span class="g2">g</span><span class="l">l</span><span class="e">e</span>
+            </h1>
+        </div>
+        <div class="error-container">
+            <div class="error-text">
+                <h2 class="error-code"><strong>503.</strong> That's an error.</h2>
+                <p class="error-message">The service you requested is not available at this time.</p>
+                <p class="error-detail">Service error <strong>-27</strong>. That's all we know.</p>
+            </div>
+            <div class="robot-image">
+                <img src="https://i.ibb.co/sdD2nJyV/robot.gif" alt="Broken Robot">
+            </div>
+        </div>
+    </div>
+</body>
+</html>
